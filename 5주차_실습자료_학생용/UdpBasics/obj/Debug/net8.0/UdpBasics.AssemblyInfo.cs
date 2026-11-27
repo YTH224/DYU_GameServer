@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UdpBasics")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56aa7699d1385f07b624862151fad1273df81a07")]
 [assembly: System.Reflection.AssemblyProductAttribute("UdpBasics")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UdpBasics")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
