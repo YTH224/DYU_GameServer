@@ -1,0 +1,11 @@
+{
+  "MinPlayers": 2, "MaxPlayers": 10,
+  "CountdownSeconds": 3, "RoundSeconds": 180, "WinScore": 300,
+  "InitialScore": 1, "RespawnSeconds": 5,
+  "EngulfFraction": 0.30, "TieBreak": "kills-items-join",
+  "WorldWidth": 32, "WorldHeight": 18, "Speed": 6.0,
+  "BaseRadius": 0.48, "GrowthFactor": 0.065, "MaxRadius": 1.65,
+  "InitialFood": 22, "MaxFood": 28, "SpawnSeconds": 0.85,
+  "FoodPoints": 10, "FoodRadius": 0.19,
+  "TickHz": 30, "SnapshotHz": 12
+}

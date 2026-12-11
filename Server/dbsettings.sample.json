@@ -1,0 +1,6 @@
+{
+  "MySql": "Server=localhost;Port=3306;Database=fish_arena;User ID=root;Password=;",
+  "Redis": "127.0.0.1:6379",
+  "Mongo": "mongodb://127.0.0.1:27017",
+  "MongoDatabase": "game_log"
+}
