@@ -12,7 +12,7 @@ public static class Clock
 
 public sealed class Fish(ClientSession session,int join,int initialScore)
 {
-    public readonly Account Account = session.Account;
+    public Account Account = session.Account;
     public readonly int Join = join;
     public ClientSession? Session = session;
     public double X, Y;
@@ -20,7 +20,7 @@ public sealed class Fish(ClientSession session,int join,int initialScore)
     public long LastInput, RespawnAt;
     public int Score = initialScore, Peak = initialScore, Kills, Deaths, Items;
     public bool Alive => Session != null && RespawnAt == 0;
-    public FishView View(Rules r) => new() { Id=Account.Id, Nickname=Account.Nickname, Score=Score, Peak=Peak, Kills=Kills,
+    public FishView View(Rules r) => new() { Id=Account.Id, Nickname=Account.Nickname, JoinOrder=Join, Score=Score, Peak=Peak, Kills=Kills,
         Deaths=Deaths, Items=Items, Alive=Alive, Online=Session!=null, X=(float)X, Y=(float)Y, Radius=(float)r.Radius(Score), RespawnAt=RespawnAt };
     public void Gain(int points) { Score+=points; Peak=Math.Max(Peak,Score); }
 }
@@ -35,7 +35,7 @@ public sealed class Room(long now, Rules rules)
     public DateTime Started;
     public long Deadline = now + (long)(rules.CountdownSeconds*1000);
     public long NextFood, NextSnapshot, Tick;
-    public int FoodSerial;
+    public int FoodSerial, NextJoin;
     public int Online => Fish.Count(p=>p.Session!=null);
 
     public void Send(Notice notice)

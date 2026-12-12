@@ -2,7 +2,7 @@
   {
     "scenario": "login-close",
     "outcome": "pass",
-    "retryMs": 32,
+    "retryMs": 16,
     "sameProcess": true,
     "credentialsRetained": true,
     "rejectedLoginRetry": true
@@ -18,7 +18,7 @@
   {
     "scenario": "after-registration",
     "outcome": "pass",
-    "retryMs": 203,
+    "retryMs": 219,
     "sameProcess": true,
     "credentialsRetained": true,
     "rejectedLoginRetry": true
@@ -26,7 +26,7 @@
   {
     "scenario": "silent-login",
     "outcome": "pass",
-    "retryMs": 8172,
+    "retryMs": 8078,
     "sameProcess": true,
     "credentialsRetained": true,
     "rejectedLoginRetry": true

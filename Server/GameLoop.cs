@@ -96,7 +96,8 @@ public sealed class GameLoop(Rules rules, UdpServer udp, SaveQueue saves)
         s.Queued=false;
         s.Room=room;
         var fish=room.Fish.FirstOrDefault(f=>f.Account.Id==s.Id);
-        if (fish==null) { fish=new Fish(s,room.Fish.Count,rules.InitialScore); room.Fish.Add(fish); }
+        if (fish==null) { fish=new Fish(s,room.NextJoin++,rules.InitialScore); room.Fish.Add(fish); }
+        fish.Account=s.Account;
         fish.Session=s;
         fish.Dx=fish.Dy=0;
         if (fish.RespawnAt<=Clock.Now) fish.RespawnAt=0;
@@ -112,6 +113,7 @@ public sealed class GameLoop(Rules rules, UdpServer udp, SaveQueue saves)
     Notice Snapshot(Room room) => new() {
         Type="S2C_RoomStateNoti",Room=room.Uid,Phase=room.Playing?"Running":"Countdown",Deadline=room.Deadline,
         Width=(float)rules.WorldWidth,Height=(float)rules.WorldHeight,WinScore=rules.WinScore,MaxPlayers=rules.MaxPlayers,
+        TieBreak=rules.TieBreak,FoodRadius=(float)rules.FoodRadius,
         Players=room.Fish.Where(f=>f.Session!=null).Select(f=>f.View(rules)).ToArray(),Food=room.Food.ToArray()
     };
 
@@ -128,6 +130,7 @@ public sealed class GameLoop(Rules rules, UdpServer udp, SaveQueue saves)
             fish.Session=null;
             s.Room=null;
             room.Log("disconnect",fish);
+            if (!room.Playing) room.Fish.Remove(fish);
             if (!room.Playing && room.Online<rules.MinPlayers)
             {
                 rooms.Remove(room);

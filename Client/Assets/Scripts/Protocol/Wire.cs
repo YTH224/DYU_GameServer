@@ -10,7 +10,7 @@ namespace BattleArena
 
     [Serializable] public class FishView
     {
-        public int Id, Score, Kills, Deaths, Items, Peak;
+        public int Id, Score, Kills, Deaths, Items, Peak, JoinOrder;
         public string Nickname = "";
         public float X, Y, Radius;
         public bool Alive, Online;
@@ -27,11 +27,11 @@ namespace BattleArena
 
     [Serializable] public class Notice
     {
-        public string Type = "", Code = "", Ticket = "", Token = "", Room = "", Nickname = "", Phase = "", Winner = "", Reason = "";
+        public string Type = "", Code = "", Ticket = "", Token = "", Room = "", Nickname = "", Phase = "", Winner = "", Reason = "", TieBreak = "";
         public int Id, OtherId, ItemId, Score, GamePort, UdpPort, WinScore, MaxPlayers, Count, Page;
         public bool Result, More;
         public long Deadline, ServerTime;
-        public float X, Y, Radius, Width, Height;
+        public float X, Y, Radius, Width, Height, FoodRadius;
         public FishView[] Players = Array.Empty<FishView>();
         public FoodView[] Food = Array.Empty<FoodView>();
         public HistoryRow[] Rows = Array.Empty<HistoryRow>();

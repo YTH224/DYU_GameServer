@@ -26,6 +26,8 @@ namespace BattleArena
         const float AuthReplyTimeoutSeconds = 8;
         float authReplyDeadline;
         float nextInput,flashUntil,worldW=32,worldH=18;
+        string tieBreak = "kills-items-join";
+        float foodRadius = .19f;
         long deadline,clockOffset,lastTick=-1;
         readonly Dictionary<int,FishView> fish=new Dictionary<int,FishView>();
         readonly Dictionary<int,Vector2> smooth=new Dictionary<int,Vector2>();
@@ -191,6 +193,8 @@ namespace BattleArena
                 case "S2C_RoomStateNoti":
                     screen=ScreenState.Sea; phase=n.Phase; deadline=n.Deadline; capacity=n.MaxPlayers; goal=n.WinScore;
                     worldW=n.Width; worldH=n.Height;
+                    tieBreak = n.TieBreak == "join" ? "join" : "kills-items-join";
+                    if (n.FoodRadius > 0) foodRadius = n.FoodRadius;
                     fish.Clear(); foreach (var player in n.Players) fish[player.Id]=player;
                     food.Clear(); foreach (var item in n.Food) food[item.Id]=item;
                     break;

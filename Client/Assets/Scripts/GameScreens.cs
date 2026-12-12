@@ -130,7 +130,7 @@ namespace BattleArena
             foreach (var f in food.Values)
             {
                 Vector2 p=Map(f.X,f.Y);
-                float sz=4.4f+.6f*(float)Math.Sin(Now*2+f.Id);
+                float sz=Math.Max(2f,foodRadius*unit)*(1f+.1f*(float)Math.Sin(Now*2+f.Id));
                 if (ripples.TryGetValue(f.Id,out float until) && until>Now) Disc(p.X,p.Y,sz+7,new Rgba(1,.89f,.53f,.22f));
                 Disc(p.X,p.Y,sz+3,new Rgba(.72f,.62f,.27f,.28f));
                 Disc(p.X,p.Y,sz,Amber); Disc(p.X-1.3f,p.Y-1.5f,sz*.38f,Paper);
@@ -170,7 +170,9 @@ namespace BattleArena
             Box(new UiRect(910,321,170*Limit01((me?.Score??0)/(float)Math.Max(1,goal)),5),Mint);
             Text(new UiRect(909,348,180,36),"실시간 순위",19,Paper,true);
             int rank=0;
-            foreach (var f in fish.Values.OrderByDescending(x=>x.Score).ThenByDescending(x=>x.Kills).ThenByDescending(x=>x.Items).Take(5))
+            var order=fish.Values.OrderByDescending(x=>x.Score);
+            if (tieBreak=="kills-items-join") order=order.ThenByDescending(x=>x.Kills).ThenByDescending(x=>x.Items);
+            foreach (var f in order.ThenBy(x=>x.JoinOrder).Take(5))
             {
                 float y=395+rank*36;
                 Text(new UiRect(908,y,22,26),(++rank).ToString("00"),12,Dim);
