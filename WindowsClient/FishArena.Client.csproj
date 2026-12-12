@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>FishArena</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>FishArena.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Client/Assets/Scripts/**/*.cs"
+             Exclude="../Client/Assets/Scripts/Bootstrap.cs;../Client/Assets/Scripts/UnityArena.cs;../Client/Assets/Scripts/SpriteFactory.cs"
+             LinkBase="W10Client" />
+    <None Include="../Client/Assets/Resources/Art/*.png;../Client/Assets/Resources/Art/*.jpg"
+          Link="Art/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

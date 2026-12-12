@@ -12,8 +12,8 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: DongYangGames
-  productName: BattleArena
+  companyName: DYU Team 1
+  productName: Tidebite - Fish Arena
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13, g: 0.12, b: 0.12, a: 1}

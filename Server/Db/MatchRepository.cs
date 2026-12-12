@@ -50,13 +50,13 @@ public sealed class MatchRepository(Db db)
 
     public async Task<Notice> HistoryAsync(int playerId, int page)
     {
-        const int size = 16;
+        const int size = 6;
         page = Math.Clamp(page,0,1000000);
         await using var con = await db.OpenAsync();
         await using var cmd = new MySqlCommand("""
             SELECT m.id,m.ended_at,m.winner,m.reason,r.nickname,r.place_no,r.score,r.kills,r.deaths,r.items,r.peak_score
             FROM match_results r JOIN matches m ON m.id=r.match_id
-            WHERE r.player_id=@id ORDER BY m.ended_at DESC,m.id DESC LIMIT 17 OFFSET @skip
+            WHERE r.player_id=@id ORDER BY m.ended_at DESC,m.id DESC LIMIT 7 OFFSET @skip
             """,con);
         cmd.Parameters.AddWithValue("@id",playerId);
         cmd.Parameters.AddWithValue("@skip",page*size);

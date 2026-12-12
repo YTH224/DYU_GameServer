@@ -26,7 +26,7 @@ public sealed class ClientSession(Socket socket)
 
     public void Send(Notice packet)
     {
-        packet.ServerTime = Clock.Now;
+        if (packet.ServerTime == 0) packet.ServerTime = Clock.Now;
         if (!outgoing.Writer.TryWrite(packet)) Close();
     }
 
