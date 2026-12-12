@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "login-close",
+    "outcome": "fail",
+    "error": "The same window did not open a new login connection"
+  },
+  {
+    "scenario": "game-close",
+    "outcome": "fail",
+    "error": "The same window did not open a new login connection"
+  },
+  {
+    "scenario": "after-registration",
+    "outcome": "fail",
+    "error": "The same window did not open a new login connection"
+  },
+  {
+    "scenario": "silent-login",
+    "outcome": "fail",
+    "error": "The same window did not open a new login connection"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "gid": 8,
+    "room": "473a9a74221942889d498fbf7f79a42e",
+    "sqlPlayers": 2,
+    "redisKey": "game_data:8",
+    "redisPlayers": 2,
+    "mongoCollection": "game_log.logs",
+    "mongoEvents": 39,
+    "eventCounts": {
+      "join": 2,
+      "start": 1,
+      "pickup": 30,
+      "kill": 2,
+      "death": 2,
+      "respawn": 1,
+      "end": 1
+    },
+    "matchedBothClients": true
+  },
+  {
+    "gid": 9,
+    "room": "b727abe38f59476d9c4d901a1beff7c6",
+    "sqlPlayers": 2,
+    "redisKey": "game_data:9",
+    "redisPlayers": 2,
+    "mongoCollection": "game_log.logs",
+    "mongoEvents": 6,
+    "eventCounts": {
+      "join": 2,
+      "start": 1,
+      "pickup": 2,
+      "end": 1
+    },
+    "matchedBothClients": true
+  }
+]

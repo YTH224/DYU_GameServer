@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "login-close",
+    "outcome": "pass",
+    "retryMs": 32,
+    "sameProcess": true,
+    "credentialsRetained": true,
+    "rejectedLoginRetry": true
+  },
+  {
+    "scenario": "game-close",
+    "outcome": "pass",
+    "retryMs": 47,
+    "sameProcess": true,
+    "credentialsRetained": true,
+    "rejectedLoginRetry": true
+  },
+  {
+    "scenario": "after-registration",
+    "outcome": "pass",
+    "retryMs": 203,
+    "sameProcess": true,
+    "credentialsRetained": true,
+    "rejectedLoginRetry": true
+  },
+  {
+    "scenario": "silent-login",
+    "outcome": "pass",
+    "retryMs": 8172,
+    "sameProcess": true,
+    "credentialsRetained": true,
+    "rejectedLoginRetry": true
+  }
+]
